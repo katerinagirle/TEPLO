@@ -96,3 +96,6 @@ summary:hover{color:var(--hover)}
 .wares .cut9{mask-image:url(../../media/shop/mask9.png);-webkit-mask-image:url(../../media/shop/mask9.png)}
 .wares .cut10{mask-image:url(../../media/shop/mask10.png);-webkit-mask-image:url(../../media/shop/mask10.png)}
 .wares .cut11{mask-image:url(../../media/shop/mask11.png);-webkit-mask-image:url(../../media/shop/mask11.png)}
+
+body dialog #content button.studio-action,body dialog form.studio-check button.pill{margin-inline:0 auto}
+body dialog form.studio-check{width:100%;margin-inline:0}
