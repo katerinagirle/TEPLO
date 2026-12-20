@@ -1,6 +1,6 @@
 # ТЕПЛО — электронный подарочный сертификат
 
-**[Открыть сайт](https://raw.githack.com/katerinagirle/TEPLO/teplo-react/docs/home/index.html)** · **[Макет в Figma](https://www.figma.com/design/Sh0Oxa6doMhPRyXdoAgRJg/%D0%A2%D0%B5%D0%BF%D0%BB%D0%BE?node-id=290-30608&t=ZRx2lx2tRf3aXZmi-1)**
+**[Открыть сайт](https://raw.githack.com/katerinagirle/TEPLO/bd17ad0e12e7691204535e21d099fd30674366a3/docs/home/index.html)** · **[Макет в Figma](https://www.figma.com/design/Sh0Oxa6doMhPRyXdoAgRJg/%D0%A2%D0%B5%D0%BF%D0%BB%D0%BE?node-id=290-30608&t=ZRx2lx2tRf3aXZmi-1)**
 
 Предпросмотр из ветки `teplo-react`. Если RawGitHack покажет предупреждение, нажмите **Open the page**.
 
