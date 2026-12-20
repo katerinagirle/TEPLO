@@ -1,3 +1,4 @@
+import './clay.js'
 import '../stylesheets/teplo/base.css'
 import '../stylesheets/teplo/components.css'
 import '../stylesheets/teplo/masterclasses.css'
