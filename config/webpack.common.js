@@ -8,6 +8,13 @@ const path = require('path')
 
 module.exports = {
   entry: {
+    gifts: './src/javascripts/gifts.js',
+    certificate: './src/javascripts/certificate.js',
+    shop: './src/javascripts/shop.js',
+    rental: './src/javascripts/rental.js',
+    plate: './src/javascripts/plate.js',
+    date: './src/javascripts/date.js',
+    masterclasses: './src/javascripts/masterclasses.js',
     index: './src/javascripts/index.js'
   },
   output: {
@@ -36,7 +43,7 @@ module.exports = {
         loader: 'html-loader'
       },
       {
-        test: /\.(png|jpg|jpeg|gif|svg)$/i,
+        test: /\.(webp|png|jpg|jpeg|gif|svg)$/i,
         type: 'asset/resource',
         generator: {
           filename: 'images/[hash][ext][query]'
@@ -51,7 +58,7 @@ module.exports = {
       }
     ]
   },
-  plugins: [new MiniCssExtractPlugin(), ...htmlPages],
+  plugins: [new MiniCssExtractPlugin(), require("./home"), ...htmlPages],
   optimization: {
     minimizer: [new CssMinimizerPlugin()]
   },

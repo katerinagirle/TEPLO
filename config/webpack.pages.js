@@ -9,6 +9,13 @@ function createPages(template, filename, chunks) {
 }
 
 const htmlPages = [
+    createPages('./src/gifts.html', 'gifts.html', ['gifts']),
+    createPages('./src/certificate.html', 'certificate.html', ['certificate']),
+    createPages('./src/shop.html', 'shop.html', ['shop']),
+  createPages('./src/rental.html', 'rental.html', ['rental']),
+  createPages('./src/plate.html', 'plate.html', ['plate']),
+  createPages('./src/date.html', 'date.html', ['date']),
+  createPages('./src/masterclasses.html', 'masterclasses.html', ['masterclasses']),
   createPages('./src/index.html', './index.html', ['index']),
   createPages('./src/pages/articles.html', './pages/articles.html', ['index']),
   createPages('./src/pages/tests.html', './pages/tests.html', ['index']),
