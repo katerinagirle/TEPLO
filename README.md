@@ -1,5 +1,9 @@
 # ТЕПЛО — электронный подарочный сертификат
 
+**[Открыть сайт](https://raw.githack.com/katerinagirle/TEPLO/teplo-react/docs/home/index.html)** · **[Макет в Figma](https://www.figma.com/design/Sh0Oxa6doMhPRyXdoAgRJg/%D0%A2%D0%B5%D0%BF%D0%BB%D0%BE?node-id=290-30608&t=ZRx2lx2tRf3aXZmi-1)**
+
+Предпросмотр из ветки `teplo-react`. Если RawGitHack покажет предупреждение, нажмите **Open the page**.
+
 Интерактивный React-макет страницы оформления электронного сертификата.
 
 ## Возможности
@@ -45,9 +49,7 @@ npm run build
 - `src/index.html` — HTML-шаблон;
 - `config/webpack.common.js` и `config/webpack.prod.js` — конфигурация сборки.
 
-## Figma
 
-Добавьте сюда ссылку на свой прототип Figma после публикации макета.
 
 ## Использование ИИ
 
