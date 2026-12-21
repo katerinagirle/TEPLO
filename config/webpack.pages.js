@@ -5,6 +5,7 @@ function createPages(template, filename, chunks) {
     template: template,
     filename: filename,
     minify: false,
+    favicon: require.resolve('../src/home/assets/horse.png'),
     chunks: chunks,
   })
 }
