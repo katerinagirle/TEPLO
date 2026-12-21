@@ -74,7 +74,7 @@ em {
 }
 .ticker span {
   flex: none;
-  white-space: pre;
+  white-space: nowrap;
   animation: run 23s linear infinite;
   word-spacing: 0.55em;
 }

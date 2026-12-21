@@ -36,7 +36,10 @@
   }
   setupMobileMenu(document.querySelector('header'))
   const o = t('.ticker')
-  for (let t = 0; t < 5; t++) o.append(o.firstElementChild.cloneNode(!0))
+  const message = o.firstElementChild
+  // Keep the gap between copies independent of HTML indentation.
+  message.textContent = message.textContent.trim() + '\u3000\u00a0'
+  for (let i = 0; i < 5; i++) o.append(message.cloneNode(true))
   o.onclick = () => {
     const t = o.classList.toggle('paused')
     o.setAttribute('aria-label', (t ? 'Запустить' : 'Остановить') + ' бегущую строку')

@@ -29,58 +29,17 @@
   function line(d, w = 5, col = navy) {
     paint(d, null, w, col)
   }
-  // Cache the original drawing once. Only connected areas of paper are tinted.
+  // The transparent paper layer covers only the background of artists.webp.
+  // Compositing works on file:// as well as HTTPS, without reading canvas pixels.
+  const paper = new Image()
   const still = document.createElement('canvas')
   still.width = canvas.width
   still.height = canvas.height
   let ready = false
   function prepare() {
-    const ctx = still.getContext('2d'),
-      w = still.width,
-      h = still.height
+    const ctx = still.getContext('2d')
     ctx.drawImage(im, 0, 0)
-    const pixels = ctx.getImageData(0, 0, w, h),
-      data = pixels.data
-    const queue = new Uint32Array(w * h),
-      seen = new Uint8Array(w * h)
-    let head = 0,
-      end = 0
-    function visit(i) {
-      if (i < 0 || i >= seen.length || seen[i]) return
-      seen[i] = 1
-      const p = i * 4
-      if (Math.min(data[p], data[p + 1], data[p + 2]) < 214) return
-      data[p] = 247
-      data[p + 1] = 244
-      data[p + 2] = 236
-      queue[end++] = i
-    }
-    for (const [x, y] of [
-      [0, 0],
-      [660, 760],
-      [222, 826],
-      [1182, 822],
-      [912, 686],
-      [450, 532],
-      [906, 502],
-      [814, 572],
-      [960, 608],
-      [516, 452],
-      [892, 414],
-      [420, 960],
-      [926, 964],
-      [1114, 966],
-      [284, 958],
-    ])
-      visit(y * w + x)
-    while (head < end) {
-      const i = queue[head++]
-      visit(i - 1)
-      visit(i + 1)
-      visit(i - w)
-      visit(i + w)
-    }
-    ctx.putImageData(pixels, 0, 0)
+    ctx.drawImage(paper, 0, 0)
     ready = true
   }
   function base() {
@@ -279,9 +238,11 @@
   }
   function update() {
     cancelAnimationFrame(raf)
-    if (!im.naturalWidth) return
-    if (!ready) prepare()
-    im.style.opacity = 0
+    if (!im.naturalWidth || !paper.naturalWidth) return
+    if (!ready) {
+      prepare()
+      c.drawImage(still, 0, 0)
+    }
     if (calm.matches) {
       c.drawImage(still, 0, 0)
       return
@@ -298,5 +259,12 @@
   }).observe(art)
   calm.addEventListener('change', update)
   document.addEventListener('visibilitychange', update)
+  im.style.opacity = 0
+  paper.addEventListener('error', () => {
+    im.style.opacity = 1
+  })
   im.addEventListener('load', update)
+  paper.addEventListener('load', update)
+  paper.src = new URL('assets/studio/paper.png', document.currentScript.src).href
+  update()
 })()
