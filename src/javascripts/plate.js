@@ -6,19 +6,23 @@ import '../stylesheets/teplo/plate.css'
 const $ = (selector) => document.querySelector(selector)
 const motion = matchMedia('(prefers-reduced-motion: reduce)')
 import setupMobileMenu from './mobile-menu.js'
-setupMobileMenu(document.querySelector('header'));
+setupMobileMenu(document.querySelector('header'))
 const dialog = $('dialog')
 const content = $('#content')
-function teploThanks(){
- openModal('Спасибо, что')
- const secondLine=document.createElement('span')
- secondLine.textContent='выбрали «Тепло»!'
- dialog.querySelector('#modalTitle').append(' ',secondLine)
- content.innerHTML='<div class="thanks"><button type="button" class="pill">Вернуться на главную</button></div>'
- dialog.scrollTop=0
- const done=content.querySelector('button')
- done.onclick=()=>{dialog.close(); location.assign('./home/index.html')}
- done.focus({preventScroll:true})
+function teploThanks() {
+  openModal('Спасибо, что')
+  const secondLine = document.createElement('span')
+  secondLine.textContent = 'выбрали «Тепло»!'
+  dialog.querySelector('#modalTitle').append(' ', secondLine)
+  content.innerHTML =
+    '<div class="thanks"><button type="button" class="pill">Вернуться на главную</button></div>'
+  dialog.scrollTop = 0
+  const done = content.querySelector('button')
+  done.onclick = () => {
+    dialog.close()
+    location.assign('./home/index.html')
+  }
+  done.focus({ preventScroll: true })
 }
 function openModal(title, photo = false) {
   dialog.classList.toggle('photo', photo)
@@ -44,33 +48,36 @@ let selected = 0
 function showPhoto(index) {
   selected = (index + thumbs.length) % thumbs.length
   const source = thumbs[selected].firstElementChild
-  photo.style.objectPosition = selected === 1 ? "50% 69%" : "center"
+  photo.style.objectPosition = selected === 1 ? '50% 69%' : 'center'
   photo.src = source.src
   photo.alt = source.alt
-  thumbs.forEach((b,i) => b.setAttribute('aria-pressed',String(i===selected)))
-  if(!motion.matches) photo.animate([{opacity:.55},{opacity:1}],{duration:220})
+  thumbs.forEach((b, i) => b.setAttribute('aria-pressed', String(i === selected)))
+  if (!motion.matches) photo.animate([{ opacity: 0.55 }, { opacity: 1 }], { duration: 220 })
 }
-thumbs.forEach((b,i)=> b.onclick=()=>showPhoto(i))
-$('#next').onclick=()=>showPhoto(selected+1)
-$('#prev').onclick=()=>showPhoto(selected-1)
-$('.gallery').onkeydown=e=>{
-  if(['ArrowRight','ArrowLeft'].includes(e.key)) {
+thumbs.forEach((b, i) => (b.onclick = () => showPhoto(i)))
+$('#next').onclick = () => showPhoto(selected + 1)
+$('#prev').onclick = () => showPhoto(selected - 1)
+$('.gallery').onkeydown = (e) => {
+  if (['ArrowRight', 'ArrowLeft'].includes(e.key)) {
     e.preventDefault()
-    showPhoto(selected+(e.key==='ArrowRight'?1:-1))
+    showPhoto(selected + (e.key === 'ArrowRight' ? 1 : -1))
   }
 }
 let start
-$('.stage').ontouchstart=e=>start=e.touches[0].clientX
-$('.stage').ontouchend=e=>{
-  const delta=e.changedTouches[0].clientX-start
-  if(Math.abs(delta)>50) showPhoto(selected+(delta<0?1:-1))
+$('.stage').ontouchstart = (e) => (start = e.touches[0].clientX)
+$('.stage').ontouchend = (e) => {
+  const delta = e.changedTouches[0].clientX - start
+  if (Math.abs(delta) > 50) showPhoto(selected + (delta < 0 ? 1 : -1))
 }
-document.querySelectorAll('[data-product]').forEach(b=>b.onclick=()=>{
-  openModal(b.querySelector('strong').textContent)
-  const img=b.querySelector('img').cloneNode()
-  img.className='product'
-  content.append(img,b.querySelector('small').cloneNode(true))
-})
+document.querySelectorAll('[data-product]').forEach(
+  (b) =>
+    (b.onclick = () => {
+      openModal(b.querySelector('strong').textContent)
+      const img = b.querySelector('img').cloneNode()
+      img.className = 'product'
+      content.append(img, b.querySelector('small').cloneNode(true))
+    }),
+)
 $('#buy').onclick = () => {
   openModal('Тарелочка керамика')
   content.innerHTML = `<div class="order"><img src="${photo.src}" alt=""><div>
@@ -83,10 +90,17 @@ $('#buy').onclick = () => {
   function refresh() {
     less.disabled = count === 1
     content.querySelector('output').value = count
-    content.querySelector('#total').textContent = 'Итого ' + (count * 2000).toLocaleString('ru-RU') + ' ₽'
+    content.querySelector('#total').textContent =
+      'Итого ' + (count * 2000).toLocaleString('ru-RU') + ' ₽'
   }
-  less.onclick = () => { count--; refresh() }
-  more.onclick = () => { count++; refresh() }
+  less.onclick = () => {
+    count--
+    refresh()
+  }
+  more.onclick = () => {
+    count++
+    refresh()
+  }
   close.onclick = teploThanks
   refresh()
 }

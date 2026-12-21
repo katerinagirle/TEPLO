@@ -1,1 +1,135 @@
-.first-work{background:#f7f4ec;color:#17356c;container-type:inline-size;margin:auto;max-width:1920px;overflow:hidden}.first-layout{align-items:center;display:grid;grid-template-columns:2.08333% 48.95833% 1.71875% 43% 1fr;min-height:45.3125cqw}.first-layout .ceramics{aspect-ratio:940/750;grid-area:1/2;margin:0;position:relative}.first-layout .first-copy{grid-area:1/4}body #first-work .first-copy h2{font:600 4.270833cqw/1 Onest,sans-serif;letter-spacing:-.04em;margin:0 0 4.01cqw;position:relative}body .first-copy p{font:400 1.354167cqw/1.384615 Manrope,sans-serif;letter-spacing:0;margin:0;width:38.646cqw}body .first-copy p+p{margin-top:1.5625cqw}.first-work svg{fill:none;stroke:#dc632f;stroke-width:5;stroke-linecap:round;stroke-linejoin:round;overflow:visible;pointer-events:none;position:absolute}.first-copy h2 svg{left:10.41667cqw;top:calc(100% + .469cqw);width:26.823cqw}.ceramics svg{inset:0;width:100%}.first-work .ceramics img{display:block;filter:drop-shadow(3px 9px 5px #47321817);pointer-events:none;position:absolute;transform-origin:0 0;transition:translate .45s ease-out,rotate .5s ease-out;user-select:none}.ceramics .cup{left:6.72954%;top:24.8332%;transform:rotate(-12deg);width:40.95745%}.ceramics .dish{left:57.165%;top:39.915%;transform:rotate(15deg);width:42.97872%}.ceramics .spoon{left:49.046%;top:85.09%;transform:rotate(158deg);width:24.043%}@media(max-width:1180px){.first-layout{padding-block:5vw}body .first-copy p{font-size:16px;width:100%}}@media(max-width:850px){.first-copy{min-width:0;width:100%}.first-layout{align-items:start;display:flex;flex-direction:column;padding:54px 5vw 25px}body .first-copy p{max-width:570px}body .first-copy p+p{margin-top:16px}body #first-work .first-copy h2{font-size:min(9.3vw,65px);margin-bottom:32px}.first-copy h2 svg{left:2.44em;top:105%;width:6.28em}.first-layout .ceramics{margin:12px auto 0;width:min(90vw,540px)}}@media(prefers-reduced-motion:reduce){.first-work .ceramics img{transition:none}}
+.first-work {
+  background: #f7f4ec;
+  color: #17356c;
+  overflow: hidden;
+  container-type: inline-size;
+  max-width: 1920px;
+  margin: auto;
+}
+.first-layout {
+  display: grid;
+  grid-template-columns: 2.08333% 48.95833% 1.71875% 43% 1fr;
+  min-height: 45.3125cqw;
+  align-items: center;
+}
+.first-layout .ceramics {
+  grid-area: 1/2;
+  position: relative;
+  aspect-ratio: 940/750;
+  margin: 0;
+}
+.first-layout .first-copy {
+  grid-area: 1/4;
+}
+body #first-work .first-copy h2 {
+  position: relative;
+  font:
+    600 4.270833cqw/1 Onest,
+    sans-serif;
+  letter-spacing: -0.04em;
+  margin: 0 0 4.01cqw;
+}
+body .first-copy p {
+  font:
+    400 1.354167cqw/1.384615 Manrope,
+    sans-serif;
+  letter-spacing: 0;
+  width: 38.646cqw;
+  margin: 0;
+}
+body .first-copy p + p {
+  margin-top: 1.5625cqw;
+}
+.first-work svg {
+  fill: none;
+  stroke: #dc632f;
+  stroke-width: 5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  overflow: visible;
+  position: absolute;
+  pointer-events: none;
+}
+.first-copy h2 svg {
+  width: 26.823cqw;
+  left: 10.41667cqw;
+  top: calc(100% + 0.469cqw);
+}
+.ceramics svg {
+  width: 100%;
+  inset: 0;
+}
+.first-work .ceramics img {
+  display: block;
+  position: absolute;
+  filter: drop-shadow(3px 9px 5px #47321817);
+  transition:
+    translate 0.45s ease-out,
+    rotate 0.5s ease-out;
+  user-select: none;
+  pointer-events: none;
+  transform-origin: 0 0;
+}
+.ceramics .cup {
+  width: 40.95745%;
+  top: 24.8332%;
+  left: 6.72954%;
+  transform: rotate(-12deg);
+}
+.ceramics .dish {
+  width: 42.97872%;
+  top: 39.915%;
+  left: 57.165%;
+  transform: rotate(15deg);
+}
+.ceramics .spoon {
+  width: 24.043%;
+  top: 85.09%;
+  left: 49.046%;
+  transform: rotate(158deg);
+}
+@media (max-width: 1180px) {
+  .first-layout {
+    padding-block: 5vw;
+  }
+  body .first-copy p {
+    font-size: 16px;
+    width: 100%;
+  }
+}
+@media (max-width: 850px) {
+  .first-copy {
+    width: 100%;
+    min-width: 0;
+  }
+  .first-layout {
+    display: flex;
+    flex-direction: column;
+    padding: 54px 5vw 25px;
+    align-items: start;
+  }
+  body .first-copy p {
+    max-width: 570px;
+  }
+  body .first-copy p + p {
+    margin-top: 16px;
+  }
+  body #first-work .first-copy h2 {
+    font-size: min(9.3vw, 65px);
+    margin-bottom: 32px;
+  }
+  .first-copy h2 svg {
+    width: 6.28em;
+    left: 2.44em;
+    top: 105%;
+  }
+  .first-layout .ceramics {
+    width: min(90vw, 540px);
+    margin: 12px auto 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .first-work .ceramics img {
+    transition: none;
+  }
+}

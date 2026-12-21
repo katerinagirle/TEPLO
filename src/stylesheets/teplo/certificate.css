@@ -1,59 +1,315 @@
-@font-face{font-family:Inter;src:url(../../fonts/inter-regular.ttf)}
-.orderGift{--u:min(1vw,19.2px);width:min(91.6667%,1760px);margin:auto;position:relative;padding:calc(1.9 * var(--u)) 0 calc(5.2 * var(--u));font:clamp(15px,1.04vw,20px)/1.3 Inter,sans-serif;color:#17356c}
-.orderGift [hidden]{display:none}
-.trail,.progress{font-size:clamp(13px,.94vw,18px)}
-.trail a:hover{color:#386aa4}
-.progress{display:flex;width:48.6%;gap:1.75%;margin:calc(2.5 * var(--u)) 0 calc(2.65 * var(--u))}
-.progress button{flex:1;text-align:left;white-space:nowrap;color:#27364a;border-bottom:1px solid #c5cbd3;padding:0 0 1em;transition:.3s}
-.progress button[aria-current=step]{color:#17356c;border-color:currentColor;box-shadow:0 1px}
-.progress span{margin-right:.25em}
-.panels{width:43%;min-height:calc(32.4 * var(--u))}
-.panels section{animation:enterGift .32s ease-out}
-@keyframes enterGift{from{opacity:0;transform:translateY(6px)}}
-.panels h1{width:115%;font:600 calc(4.16 * var(--u))/1.075 var(--display);letter-spacing:-.043em;margin:0}
-.panels p{font-size:clamp(16px,1.25vw,24px);margin:1em 0 1.8em;color:#27364a}
-.designs,.values,.actions{display:grid;gap:calc(.88 * var(--u))}
-.designs{width:77%;margin-top:calc(4.8 * var(--u))}
-.values{grid-template-columns:repeat(3,1fr)}
-.actions{width:43%;grid-template-columns:34% 1fr;gap:3%;margin-top:12px}
-.orderGift :is(.values,.designs,.actions) button{border:1px solid #17356c;border-radius:100px;height:clamp(44px,3.2vw,64px);text-align:center;transition:.2s}
-.orderGift button[aria-pressed=true],#forward{background:#17356c;color:#f7f4ec}
-@media(hover:hover){.orderGift button[aria-pressed=false]:hover,#back:hover{background:#dce7ef}#forward:hover{background:#386aa4}.progress button:hover{color:#386aa4}}
-.orderGift label{display:block;margin:1.2em 0 .4em}
-.orderGift input,.orderGift textarea{display:block;width:100%;margin-top:.5em;border:1px solid #70829b;padding:.75em 1em;background:transparent;color:inherit;font:inherit;border-radius:3px}
-.orderGift textarea{height:5.7em;resize:vertical}
-#invalid{color:#953f29}
-.orderGift dl>div{display:flex;align-items:center;justify-content:space-between;gap:1em;padding:.95em 0;border-bottom:1px solid #aeb8c2}
-.orderGift dd{margin:0;text-align:right;overflow-wrap:anywhere;white-space:pre-line}
-.orderGift dl>div:last-child{font-size:1.35em;border:0}
-.orderGift dl>div:last-child dd{font:600 1.8em var(--display)}
-.preview{position:absolute;right:0;top:calc(12.71 * var(--u));width:50.11%;aspect-ratio:882/501;perspective:1300px}
-.tilt,.face,.under{position:absolute;inset:0;border-radius:calc(1.31 * var(--u))}
-.tilt{transition:transform .32s ease-out;transform-style:preserve-3d}
-.preview:hover .tilt{transition-duration:.13s}
-.face,.under{transition:transform .78s cubic-bezier(.22,.74,.24,1),opacity .45s;box-shadow:4px 10px 22px #0005}
-.under{background:#012e65;opacity:0;transform:scale(.84)}
-.face{overflow:hidden;background:#faf9f6;transform:translateZ(1px)}
-.face img{width:100%;height:100%;object-fit:cover;pointer-events:none}
-.face output{position:absolute;left:5%;bottom:7%;font:600 clamp(17px,1.9vw,38px) var(--display)}
-.lift .under{opacity:1;transform:translate(5%,11%) rotate(-4.57deg) scale(.855)}
-.lift .face{transform:translate3d(5%,-12%,1px) rotate(-14.69deg) scale(.855)}
-@media(max-width:1150px){.progress{width:55%}.panels{min-height:385px}.preview{top:180px}.designs{width:95%}}
-@media(max-width:850px){
-.orderGift{width:90%;padding:20px 0 40px;display:flex;flex-direction:column}
-.progress{width:100%;margin:20px 0;gap:1%}
-.progress button{font-size:clamp(10px,2.7vw,14px);padding-bottom:7px;text-align:center}
-.progress span{display:block;margin:0}
-.preview{position:relative;top:auto;width:min(90%,420px,46svh);margin:5% auto 8%;align-self:center}
-.tilt,.face,.under{border-radius:11px}
-.panels,.actions,.designs{width:100%;min-height:0}
-.panels h1{width:100%;font-size:clamp(30px,7vw,46px)}
-.panels p{margin:10px 0 16px}
-.designs,.values{gap:8px;margin-top:16px}
-.actions{margin-top:20px;grid-template-columns:37% auto}
-#back[hidden]+button{grid-column:1/-1}
-.orderGift label{margin-top:12px}
-.orderGift input,.orderGift textarea{font-size:16px}
+@font-face {
+  font-family: Inter;
+  src: url(../../fonts/inter-regular.ttf);
 }
-@media(prefers-reduced-motion:reduce){.orderGift *{transition:none!important;animation:none!important}}
-.orderGift :focus-visible{outline:2px solid #386aa4;outline-offset:3px}.orderGift :is(input,textarea):focus{outline:none;border-color:#17356c;box-shadow:0 0 0 1px #17356c}.orderGift [hidden]{display:none!important}
+.orderGift {
+  --u: min(1vw, 19.2px);
+  width: min(91.6667%, 1760px);
+  margin: auto;
+  position: relative;
+  padding: calc(1.9 * var(--u)) 0 calc(5.2 * var(--u));
+  font:
+    clamp(15px, 1.04vw, 20px)/1.3 Inter,
+    sans-serif;
+  color: #17356c;
+}
+.orderGift [hidden] {
+  display: none;
+}
+.trail,
+.progress {
+  font-size: clamp(13px, 0.94vw, 18px);
+}
+.trail a:hover {
+  color: #386aa4;
+}
+.progress {
+  display: flex;
+  width: 48.6%;
+  gap: 1.75%;
+  margin: calc(2.5 * var(--u)) 0 calc(2.65 * var(--u));
+}
+.progress button {
+  flex: 1;
+  text-align: left;
+  white-space: nowrap;
+  color: #27364a;
+  border-bottom: 1px solid #c5cbd3;
+  padding: 0 0 1em;
+  transition: 0.3s;
+}
+.progress button[aria-current='step'] {
+  color: #17356c;
+  border-color: currentColor;
+  box-shadow: 0 1px;
+}
+.progress span {
+  margin-right: 0.25em;
+}
+.panels {
+  width: 43%;
+  min-height: calc(32.4 * var(--u));
+}
+.panels section {
+  animation: enterGift 0.32s ease-out;
+}
+@keyframes enterGift {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+}
+.panels h1 {
+  width: 115%;
+  font: 600 calc(4.16 * var(--u))/1.075 var(--display);
+  letter-spacing: -0.043em;
+  margin: 0;
+}
+.panels p {
+  font-size: clamp(16px, 1.25vw, 24px);
+  margin: 1em 0 1.8em;
+  color: #27364a;
+}
+.designs,
+.values,
+.actions {
+  display: grid;
+  gap: calc(0.88 * var(--u));
+}
+.designs {
+  width: 77%;
+  margin-top: calc(4.8 * var(--u));
+}
+.values {
+  grid-template-columns: repeat(3, 1fr);
+}
+.actions {
+  width: 43%;
+  grid-template-columns: 34% 1fr;
+  gap: 3%;
+  margin-top: 12px;
+}
+.orderGift :is(.values, .designs, .actions) button {
+  border: 1px solid #17356c;
+  border-radius: 100px;
+  height: clamp(44px, 3.2vw, 64px);
+  text-align: center;
+  transition: 0.2s;
+}
+.orderGift button[aria-pressed='true'],
+#forward {
+  background: #17356c;
+  color: #f7f4ec;
+}
+@media (hover: hover) {
+  .orderGift button[aria-pressed='false']:hover,
+  #back:hover {
+    background: #dce7ef;
+  }
+  #forward:hover {
+    background: #386aa4;
+  }
+  .progress button:hover {
+    color: #386aa4;
+  }
+}
+.orderGift label {
+  display: block;
+  margin: 1.2em 0 0.4em;
+}
+.orderGift input,
+.orderGift textarea {
+  display: block;
+  width: 100%;
+  margin-top: 0.5em;
+  border: 1px solid #70829b;
+  padding: 0.75em 1em;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  border-radius: 3px;
+}
+.orderGift textarea {
+  height: 5.7em;
+  resize: vertical;
+}
+#invalid {
+  color: #953f29;
+}
+.orderGift dl > div {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1em;
+  padding: 0.95em 0;
+  border-bottom: 1px solid #aeb8c2;
+}
+.orderGift dd {
+  margin: 0;
+  text-align: right;
+  overflow-wrap: anywhere;
+  white-space: pre-line;
+}
+.orderGift dl > div:last-child {
+  font-size: 1.35em;
+  border: 0;
+}
+.orderGift dl > div:last-child dd {
+  font: 600 1.8em var(--display);
+}
+.preview {
+  position: absolute;
+  right: 0;
+  top: calc(12.71 * var(--u));
+  width: 50.11%;
+  aspect-ratio: 882/501;
+  perspective: 1300px;
+}
+.tilt,
+.face,
+.under {
+  position: absolute;
+  inset: 0;
+  border-radius: calc(1.31 * var(--u));
+}
+.tilt {
+  transition: transform 0.32s ease-out;
+  transform-style: preserve-3d;
+}
+.preview:hover .tilt {
+  transition-duration: 0.13s;
+}
+.face,
+.under {
+  transition:
+    transform 0.78s cubic-bezier(0.22, 0.74, 0.24, 1),
+    opacity 0.45s;
+  box-shadow: 4px 10px 22px #0005;
+}
+.under {
+  background: #012e65;
+  opacity: 0;
+  transform: scale(0.84);
+}
+.face {
+  overflow: hidden;
+  background: #faf9f6;
+  transform: translateZ(1px);
+}
+.face img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  pointer-events: none;
+}
+.face output {
+  position: absolute;
+  left: 5%;
+  bottom: 7%;
+  font: 600 clamp(17px, 1.9vw, 38px) var(--display);
+}
+.lift .under {
+  opacity: 1;
+  transform: translate(5%, 11%) rotate(-4.57deg) scale(0.855);
+}
+.lift .face {
+  transform: translate3d(5%, -12%, 1px) rotate(-14.69deg) scale(0.855);
+}
+@media (max-width: 1150px) {
+  .progress {
+    width: 55%;
+  }
+  .panels {
+    min-height: 385px;
+  }
+  .preview {
+    top: 180px;
+  }
+  .designs {
+    width: 95%;
+  }
+}
+@media (max-width: 850px) {
+  .orderGift {
+    width: 90%;
+    padding: 20px 0 40px;
+    display: flex;
+    flex-direction: column;
+  }
+  .progress {
+    width: 100%;
+    margin: 20px 0;
+    gap: 1%;
+  }
+  .progress button {
+    font-size: clamp(10px, 2.7vw, 14px);
+    padding-bottom: 7px;
+    text-align: center;
+  }
+  .progress span {
+    display: block;
+    margin: 0;
+  }
+  .preview {
+    position: relative;
+    top: auto;
+    width: min(90%, 420px, 46svh);
+    margin: 5% auto 8%;
+    align-self: center;
+  }
+  .tilt,
+  .face,
+  .under {
+    border-radius: 11px;
+  }
+  .panels,
+  .actions,
+  .designs {
+    width: 100%;
+    min-height: 0;
+  }
+  .panels h1 {
+    width: 100%;
+    font-size: clamp(30px, 7vw, 46px);
+  }
+  .panels p {
+    margin: 10px 0 16px;
+  }
+  .designs,
+  .values {
+    gap: 8px;
+    margin-top: 16px;
+  }
+  .actions {
+    margin-top: 20px;
+    grid-template-columns: 37% auto;
+  }
+  #back[hidden] + button {
+    grid-column: 1/-1;
+  }
+  .orderGift label {
+    margin-top: 12px;
+  }
+  .orderGift input,
+  .orderGift textarea {
+    font-size: 16px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .orderGift * {
+    transition: none !important;
+    animation: none !important;
+  }
+}
+.orderGift :focus-visible {
+  outline: 2px solid #386aa4;
+  outline-offset: 3px;
+}
+.orderGift :is(input, textarea):focus {
+  outline: none;
+  border-color: #17356c;
+  box-shadow: 0 0 0 1px #17356c;
+}
+.orderGift [hidden] {
+  display: none !important;
+}

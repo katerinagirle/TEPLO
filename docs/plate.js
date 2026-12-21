@@ -102,14 +102,14 @@ var selected = 0;
 function showPhoto(index) {
   selected = (index + thumbs.length) % thumbs.length;
   var source = thumbs[selected].firstElementChild;
-  photo.style.objectPosition = selected === 1 ? "50% 69%" : "center";
+  photo.style.objectPosition = selected === 1 ? '50% 69%' : 'center';
   photo.src = source.src;
   photo.alt = source.alt;
   thumbs.forEach(function (b, i) {
     return b.setAttribute('aria-pressed', String(i === selected));
   });
   if (!motion.matches) photo.animate([{
-    opacity: .55
+    opacity: 0.55
   }, {
     opacity: 1
   }], {

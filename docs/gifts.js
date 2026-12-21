@@ -127,12 +127,12 @@ document.querySelectorAll('[data-info]').forEach(function (button) {
   function render() {
     if (!root.isConnected) return;
     var p = clamp((bar() - root.getBoundingClientRect().top) / range()),
-      step = p < .245 ? 0 : p < .72 ? 1 : 2;
+      step = p < 0.245 ? 0 : p < 0.72 ? 1 : 2;
     // Update the denomination before the reduced-motion position snaps to a step.
     var amount = $('#flight strong');
-    var value = (p < .41 ? 1 : p < .495 ? 2 : 3) + ' 000 ₽';
+    var value = (p < 0.41 ? 1 : p < 0.495 ? 2 : 3) + ' 000 ₽';
     if (amount.textContent !== value) amount.textContent = value;
-    if (motion.matches) p = [0, .5, 1][step];
+    if (motion.matches) p = [0, 0.5, 1][step];
     if (active !== step) {
       active = step;
       buttons.forEach(function (b, i) {
@@ -140,17 +140,17 @@ document.querySelectorAll('[data-info]').forEach(function (button) {
       });
     }
     var intro = motion.matches ? 1 : ease((performance.now() - t0) / 850),
-      fan = intro * (1 - ease(p / .14)),
-      a = ease((p - .11) / .285),
-      b = ease((p - .58) / .28),
-      flip = ease((p - .17) / .205),
-      write = ease((p - .86) / .10);
-    var mid = .5,
+      fan = intro * (1 - ease(p / 0.14)),
+      a = ease((p - 0.11) / 0.285),
+      b = ease((p - 0.58) / 0.28),
+      flip = ease((p - 0.17) / 0.205),
+      write = ease((p - 0.86) / 0.1);
+    var mid = 0.5,
       progress = mid * a + (1 - mid) * b,
       pt = line.getPointAtLength(progress * len),
       narrow = mobile.matches;
     line.style.strokeDashoffset = 1 - progress;
-    $('.track').style.opacity = narrow ? .55 : 1;
+    $('.track').style.opacity = narrow ? 0.55 : 1;
     var x = narrow ? 50 + 8 * Math.sin(progress * 2 * Math.PI) : pt.x / 10,
       y = narrow ? 52 - 10 * Math.pow(Math.sin(progress * 2 * Math.PI), 2) : Math.max(37, pt.y / 2.4);
     flight.style.left = x + '%';
@@ -159,13 +159,13 @@ document.querySelectorAll('[data-info]').forEach(function (button) {
     images.forEach(function (el, i) {
       var k = [-1, 1, 0][i];
       el.style.transform = 'translate(' + k * 14 * fan + '%,' + (k ? 2 : -5) * fan + '%) rotate(' + k * 15 * fan + 'deg) translateZ(' + i + 'px)';
-      el.style.visibility = flip > .55 ? 'hidden' : 'visible';
+      el.style.visibility = flip > 0.55 ? 'hidden' : 'visible';
     });
-    var shrink = ease((p - .58) / .24);
-    $('strong').style.fontSize = (narrow ? 14 : 5.45) * (1 - .48 * shrink) + 'cqw';
+    var shrink = ease((p - 0.58) / 0.24);
+    $('strong').style.fontSize = (narrow ? 14 : 5.45) * (1 - 0.48 * shrink) + 'cqw';
     $('strong').style.top = 50 - 18 * shrink + '%';
     $('em').style.clipPath = 'inset(0 ' + 100 * (1 - write) + '% 0 0)';
-    $('#heart path').style.strokeDashoffset = 1 - ease((p - .955) / .045);
+    $('#heart path').style.strokeDashoffset = 1 - ease((p - 0.955) / 0.045);
     if (intro < 1 && !pending) pending = requestAnimationFrame(function () {
       pending = 0;
       render();
@@ -186,7 +186,6 @@ document.querySelectorAll('[data-info]').forEach(function (button) {
   motion.onchange = render;
   render();
 })();
-;
 (function () {
   var sky = document.querySelector('.tgSky');
   var reduced = matchMedia('(prefers-reduced-motion: reduce)');
@@ -215,8 +214,8 @@ document.querySelectorAll('[data-info]').forEach(function (button) {
       if (e.pointerType === 'touch' || reduced.matches) return;
       var r = el.getBoundingClientRect();
       el.classList.add('over');
-      el.style.setProperty('--ry', ((e.clientX - r.left) / r.width - .5) * 29 + 'deg');
-      el.style.setProperty('--rx', (.5 - (e.clientY - r.top) / r.height) * 24 + 'deg');
+      el.style.setProperty('--ry', ((e.clientX - r.left) / r.width - 0.5) * 29 + 'deg');
+      el.style.setProperty('--rx', (0.5 - (e.clientY - r.top) / r.height) * 24 + 'deg');
     };
     el.onpointercancel = el.onpointerleave = function () {
       el.classList.remove('over');
@@ -243,7 +242,7 @@ document.querySelectorAll('.swipe').forEach(function (el) {
       start = e.clientX;
       return;
     }
-    if (Math.abs(e.clientX - start) > el.clientWidth * .14) turn(true);
+    if (Math.abs(e.clientX - start) > el.clientWidth * 0.14) turn(true);
   };
   el.onpointerleave = function (e) {
     if (e.pointerType === 'mouse') turn(false);

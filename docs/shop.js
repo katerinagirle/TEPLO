@@ -181,13 +181,13 @@ document.querySelectorAll('[data-info]').forEach(function (button) {
   var reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
   function render() {
     if (!story.isConnected) return;
-    var bar = document.querySelector("header").offsetHeight;
+    var bar = document.querySelector('header').offsetHeight;
     var p = Math.min(1, Math.max(0, (bar - story.getBoundingClientRect().top) / (story.offsetHeight - stage.offsetHeight)));
-    var t = Math.min(1, p / .92);
-    intro.style.opacity = reduced ? +(p < .5) : 1 - t * t * (3 - 2 * t);
+    var t = Math.min(1, p / 0.92);
+    intro.style.opacity = reduced ? +(p < 0.5) : 1 - t * t * (3 - 2 * t);
     go.style.opacity = Math.max(0, 1 - p * 4);
-    go.hidden = p >= .25;
-    var ready = reduced ? p >= .5 : t >= 1;
+    go.hidden = p >= 0.25;
+    var ready = reduced ? p >= 0.5 : t >= 1;
     scene.classList.toggle('ready', ready);
     if (!ready || stage.getBoundingClientRect().top < bar - 1) hide();
   }
@@ -197,7 +197,7 @@ document.querySelectorAll('[data-info]').forEach(function (button) {
   window.addEventListener('resize', render);
   go.onclick = function () {
     return window.scrollTo({
-      top: story.offsetTop - document.querySelector("header").offsetHeight + story.offsetHeight - stage.offsetHeight,
+      top: story.offsetTop - document.querySelector('header').offsetHeight + story.offsetHeight - stage.offsetHeight,
       behavior: reduced ? 'instant' : 'smooth'
     });
   };

@@ -179,5 +179,12 @@ p {
     animation: none !important;
   }
 }
-@font-face{font-family:TeploSymbols;src:url(../../fonts/symbols.ttf);unicode-range:U+20BD,U+2190-2193}
-:root{--display:Onest,TeploSymbols,Arial,sans-serif;--body:Manrope,TeploSymbols,Arial,sans-serif}
+@font-face {
+  font-family: TeploSymbols;
+  src: url(../../fonts/symbols.ttf);
+  unicode-range: U+20BD, U+2190-2193;
+}
+:root {
+  --display: Onest, TeploSymbols, Arial, sans-serif;
+  --body: Manrope, TeploSymbols, Arial, sans-serif;
+}

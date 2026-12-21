@@ -6,7 +6,7 @@ import '../stylesheets/teplo/masterclasses.css'
 const $ = (selector) => document.querySelector(selector)
 const motion = matchMedia('(prefers-reduced-motion: reduce)')
 import setupMobileMenu from './mobile-menu.js'
-setupMobileMenu(document.querySelector('header'));
+setupMobileMenu(document.querySelector('header'))
 const dialog = $('dialog')
 const content = $('#content')
 function openModal(title, photo = false) {
@@ -62,13 +62,7 @@ subjects.forEach((name, i) => {
   $('.posters').append(button)
 })
 
-const categories = [
-  'Все направления',
-  'Мастер-классы',
-  'Для двоих',
-  'Курсы',
-  'Сезонные',
-]
+const categories = ['Все направления', 'Мастер-классы', 'Для двоих', 'Курсы', 'Сезонные']
 const materials = ['Все', 'Глина', 'Живопись', 'Эмаль']
 // Photo, title, price, category, material, matching schedule (when available)
 const classes = [
@@ -103,13 +97,10 @@ function render(type, material = 0) {
     ['#categories', type],
     ['#materials', material],
   ]) {
-    Array.from($(id).children).forEach((b, i) =>
-      b.setAttribute('aria-pressed', i === value),
-    )
+    Array.from($(id).children).forEach((b, i) => b.setAttribute('aria-pressed', i === value))
   }
   const visible = classes.filter(
-    (item) =>
-      (!type || item[3] === type) && (!material || item[4] === material),
+    (item) => (!type || item[3] === type) && (!material || item[4] === material),
   )
   const n = visible.length
   $('#count').textContent =
@@ -133,23 +124,23 @@ function render(type, material = 0) {
     if (id === 4) {
       button.href = './date.html'
       button.setAttribute('aria-label', 'Гончарное свидание — открыть мастер-класс')
-    } else button.onclick = () => {
-      openModal(title)
-      content.innerHTML = `<p>${cost}</p><p>Онлайн-запись пока не подключена.</p>`
-      const link = document.createElement('a')
-      link.className = 'pill'
-      link.href = '#schedule'
-      link.textContent =
-        'Расписание' + (schedule == null ? '' : ' · ' + subjects[schedule])
-      link.onclick = (event) => {
-        if (schedule == null) dialog.close()
-        else {
-          event.preventDefault()
-          poster(schedule, link)
+    } else
+      button.onclick = () => {
+        openModal(title)
+        content.innerHTML = `<p>${cost}</p><p>Онлайн-запись пока не подключена.</p>`
+        const link = document.createElement('a')
+        link.className = 'pill'
+        link.href = '#schedule'
+        link.textContent = 'Расписание' + (schedule == null ? '' : ' · ' + subjects[schedule])
+        link.onclick = (event) => {
+          if (schedule == null) dialog.close()
+          else {
+            event.preventDefault()
+            poster(schedule, link)
+          }
         }
+        content.append(link)
       }
-      content.append(link)
-    }
     $('.cards').append(button)
   })
 }
@@ -160,6 +151,6 @@ $('#pair').onclick = () => render(2)
 $('#group').onclick = () => {
   $('details:last-child').open = true
 }
-if(new URLSearchParams(location.search).has('pair')) render(2)
+if (new URLSearchParams(location.search).has('pair')) render(2)
 
 import '../home/typography.css'

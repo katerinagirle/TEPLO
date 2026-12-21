@@ -2,7 +2,7 @@
 /******/ 	"use strict";
 /******/ 	var __webpack_modules__ = ({
 
-/***/ 655:
+/***/ 4655:
 /***/ ((module, __unused_webpack_exports, __webpack_require__) => {
 
 module.exports = __webpack_require__.p + "images/702afd286769010f909e.webp";
@@ -179,7 +179,7 @@ function showPhoto(index) {
     return b.setAttribute('aria-pressed', String(i === selected));
   });
   if (!motion.matches) photo.animate([{
-    opacity: .55
+    opacity: 0.55
   }, {
     opacity: 1
   }], {
@@ -232,8 +232,8 @@ $('.stage').ontouchend = function (e) {
     var weights = [0, 0, 0, 0, 0];
     weights[nearest] = 1;
     var boundary = Math.round(raw);
-    if (!reduced.matches && boundary > 0 && boundary < 5 && Math.abs(raw - boundary) < .36) {
-      var t = clamp((raw - boundary + .36) / .72);
+    if (!reduced.matches && boundary > 0 && boundary < 5 && Math.abs(raw - boundary) < 0.36) {
+      var t = clamp((raw - boundary + 0.36) / 0.72);
       t = t * t * (3 - 2 * t);
       weights.fill(0);
       weights[boundary - 1] = 1 - t;
@@ -250,7 +250,7 @@ $('.stage').ontouchend = function (e) {
     sentences.forEach(function (el) {
       var i = Number(el.dataset.reveal),
         delay = Number(el.dataset.delay || 0);
-      var r = i === 0 || reduced.matches ? 1 : clamp((raw - i + .36 - delay) / .72);
+      var r = i === 0 || reduced.matches ? 1 : clamp((raw - i + 0.36 - delay) / 0.72);
       r = r * r * (3 - 2 * r);
       el.style.opacity = r.toFixed(4);
     });
@@ -296,7 +296,7 @@ document.querySelector('#wheelTime').onclick = function () {
   var img = new Image();
   img.className = 'wheel';
   img.alt = 'Расписание занятий «Гончарный круг»';
-  img.src = __webpack_require__(655);
+  img.src = __webpack_require__(4655);
   content.append(img);
 };
 document.querySelectorAll('[data-product]').forEach(function (b) {

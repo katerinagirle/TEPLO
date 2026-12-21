@@ -15,11 +15,11 @@ module.exports = {
     plate: './src/javascripts/plate.js',
     date: './src/javascripts/date.js',
     masterclasses: './src/javascripts/masterclasses.js',
-    index: './src/javascripts/index.js'
+    index: './src/javascripts/index.js',
   },
   output: {
     filename: '[name].js',
-    path: path.resolve('.', 'docs')
+    path: path.resolve('.', 'docs'),
   },
   module: {
     rules: [
@@ -29,42 +29,43 @@ module.exports = {
         use: {
           loader: 'babel-loader',
           options: {
-            presets: ['@babel/preset-env', '@babel/preset-react']
-          }
-        }
+            presets: ['@babel/preset-env', '@babel/preset-react'],
+          },
+        },
       },
       {
         test: /\.css$/,
         exclude: /node_modules/,
-        use: [MiniCssExtractPlugin.loader, 'css-loader', 'postcss-loader']
+        use: [MiniCssExtractPlugin.loader, 'css-loader', 'postcss-loader'],
       },
       {
         test: /\.html$/i,
-        loader: 'html-loader'
+        loader: 'html-loader',
+        options: { minimize: false },
       },
       {
         test: /\.(webp|png|jpg|jpeg|gif|svg)$/i,
         type: 'asset/resource',
         generator: {
-          filename: 'images/[hash][ext][query]'
-        }
+          filename: 'images/[hash][ext][query]',
+        },
       },
       {
         test: /\.(ttf|otf|woff|woff2)$/i,
         type: 'asset/resource',
         generator: {
-          filename: 'fonts/[hash][ext][query]'
-        }
-      }
-    ]
+          filename: 'fonts/[hash][ext][query]',
+        },
+      },
+    ],
   },
-  plugins: [new MiniCssExtractPlugin(), require("./home"), ...htmlPages],
+  plugins: [new MiniCssExtractPlugin(), require('./home'), ...htmlPages],
   optimization: {
-    minimizer: [new CssMinimizerPlugin()]
+    minimizer: [new CssMinimizerPlugin()],
   },
   resolve: {
     fallback: {
-      stream: require.resolve('stream-browserify')
-    }
-  }
+      stream: require.resolve('stream-browserify'),
+    },
+  },
 }
