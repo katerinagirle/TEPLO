@@ -1,6 +1,6 @@
 # «Тепло» — конструктор электронного сертификата
 
-**[Открыть сайт](https://raw.githack.com/katerinagirle/TEPLO/cd46d29c5f60ee74bb3b9f5bc49d9e2c392e0e16/docs/home/index.html)** · **[Макет в Figma](https://www.figma.com/design/Sh0Oxa6doMhPRyXdoAgRJg/%D0%A2%D0%B5%D0%BF%D0%BB%D0%BE?node-id=290-30608&t=ZRx2lx2tRf3aXZmi-1)**
+**[Открыть сайт](https://raw.githack.com/katerinagirle/TEPLO/a9455d1639787f76fc9a136bfacf1adc36fba7c1/docs/home/index.html)** · **[Макет в Figma](https://www.figma.com/design/Sh0Oxa6doMhPRyXdoAgRJg/%D0%A2%D0%B5%D0%BF%D0%BB%D0%BE?node-id=290-30608&t=ZRx2lx2tRf3aXZmi-1)**
 
 Предпросмотр из ветки `teplo-react`. Если RawGitHack покажет предупреждение, нажмите **Open the page**.
 
