@@ -931,7 +931,7 @@ details[open] summary:after {
   transform: rotate(180deg);
 }
 details p {
-  margin: -1em 2em 2.8em 0;
+  margin: -0.3em 2em 2.8em 0;
   animation: appear var(--speed);
   font-size: clamp(17px, 1.46vw, 28px);
 }
@@ -978,7 +978,7 @@ details p {
     padding: 24px 0;
   }
   details p {
-    margin: -6px 16px 26px 0;
+    margin: -0.3em 16px 26px 0;
   }
 }
 @media (max-width: 560px) {
@@ -1487,6 +1487,12 @@ h1 em {
 dialog.photo button.close {
   background-color: #17356c;
   color: #f7f4ec;
+}
+
+@media (max-width: 999px) {
+  .faq details[open] summary {
+    padding-bottom: 0.95em;
+  }
 }
 
 :root {
